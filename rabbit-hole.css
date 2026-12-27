@@ -1,0 +1,477 @@
+/* ============================================================
+   Nothing but a Pack of Cards — rabbit-hole.css
+   Chapter 1: Down the Rabbit-Hole. Only what this chapter has:
+   the fall, its objects, the jar, Alice, the fake scrollbar, the
+   honest depth meter and the landing. Shared styles are in site.css.
+   ============================================================ */
+
+/* Fraunces' chunky 70s look for this chapter's labels */
+.jar-label,
+.loading-more,
+.depth-label {
+  font-weight: 800;
+  font-variation-settings: "SOFT" 100, "WONK" 1;
+}
+
+/* The empty jar the looking-glass shows (see .xray in site.css) */
+.xray-jar {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+/* ============================================================
+   THE FALL
+   ============================================================ */
+
+/* Dark version: 30 screens per loop, plus a little extra so the
+   jump back can happen before you reach the real end.
+   The Fix: 10 screens, and that's it.                         */
+.fall {
+  position: relative;
+}
+html:not([data-mode="good"]) .fall {
+  height: 3300vh;   /* the dark version is the default, even if data-mode is missing */
+}
+html[data-mode="good"] .fall {
+  height: 1000vh;
+}
+
+/* The stage stays stuck to the screen while you scroll through .fall */
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  --vig: 55%;           /* size of the lit area in the vignette, changed by the JS */
+  transition: filter 0.6s;
+}
+
+/* Alice dozing off: the screen slowly dims and softens, like closing eyes */
+html.is-dozing .stage {
+  filter: blur(2.5px) brightness(0.55);
+  transition: filter 5s ease-in;
+}
+
+/* "Thump!": a quick shake */
+.stage.is-thumping {
+  animation: thump 0.45s ease-out;
+}
+@keyframes thump {
+  0%   { transform: translateY(0); }
+  20%  { transform: translateY(14px); }
+  45%  { transform: translateY(-8px); }
+  70%  { transform: translateY(4px); }
+  100% { transform: translateY(0); }
+}
+
+/* The dirt background. It zooms into the centre as you fall (JS) */
+.bg {
+  position: absolute;
+  inset: 0;
+  background-image: url("assets/img/rabbit-hole/dirt-hd.webp");
+  background-size: cover;
+  background-position: center;
+  transform-origin: center;
+  filter: var(--grade);
+  will-change: transform;
+}
+
+
+/* ---------- Objects ---------- */
+
+/* Shared by all objects. The shadow is part of the filter:
+   drop-shadow follows the object's real outline, like the shadows
+   under the cartoons in Who Framed Roger Rabbit. Light comes from
+   above, so the shadow falls down. The JS sets the shadow numbers
+   from each object's data-depth.                                   */
+.object {
+  position: absolute;
+  top: 0;
+  left: 0;                 /* the JS moves them from here with transform */
+  height: auto;
+  will-change: transform;
+  filter:
+    var(--grade)
+    drop-shadow(0 var(--shadow-y, 10px) var(--shadow-blur, 6px) rgba(12, 8, 16, var(--shadow-alpha, 0.6)));
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Each object's own size. The JS also caps it to the width of its column.
+   clamp(min, preferred, max): never smaller than min, never bigger than max. */
+/* Far: furniture */
+.armoire            { width: clamp(220px, 20vw, 440px); }
+.cupboard           { width: clamp(210px, 18vw, 400px); }
+.grandfather-clock  { width: clamp(200px, 18vw, 400px); }
+.couch-red          { width: clamp(240px, 22vw, 460px); }
+.couch-green        { width: clamp(220px, 20vw, 420px); }
+.chair-twisted      { width: clamp(170px, 15vw, 320px); }
+.harp               { width: clamp(150px, 13vw, 280px); }
+.chair-legs         { width: clamp(170px, 15vw, 320px); }
+.frame              { width: clamp(150px, 13vw, 280px); }
+.lamp               { width: clamp(130px, 11vw, 240px); }
+.cage               { width: clamp(140px, 12vw, 260px); }
+.books              { width: clamp(160px, 14vw, 300px); }
+
+/* Middle */
+.phonograph         { width: clamp(255px, 24vw, 510px); }
+.typewriter         { width: clamp(160px, 14vw, 300px); }
+.teapot-phone       { width: clamp(150px, 14vw, 300px); }
+.narghile           { width: clamp(130px, 11vw, 240px); }
+.parasol            { width: clamp(160px, 14vw, 300px); }
+.watering-can       { width: clamp(150px, 13vw, 280px); }
+.teaset             { width: clamp(150px, 13vw, 280px); }
+.bottles            { width: clamp(120px, 10vw, 220px); }
+.candle             { width: clamp(110px, 9vw, 200px); }
+.chess-globe        { width: clamp(130px, 11vw, 240px); }
+.clock-dali         { width: clamp(130px, 11vw, 240px); }
+.teacup-headphones  { width: clamp(130px, 11vw, 240px); }
+
+/* Close: small things */
+.teacup-fish        { width: clamp(130px, 11vw, 240px); }
+.teacup-broken      { width: clamp(120px, 10vw, 220px); }
+.teacup-pour        { width: clamp(120px, 10vw, 220px); }
+.stop-watch         { width: clamp(120px, 11vw, 240px); }
+.binoculars         { width: clamp(120px, 10vw, 220px); }
+.magnifying-glass   { width: clamp(120px, 10vw, 220px); }
+.ink-quill          { width: clamp(110px, 9vw, 200px); }
+.rose               { width: clamp(100px, 8vw, 180px); }
+.chess-king         { width: clamp(90px, 7vw, 160px); }
+.chess-queen        { width: clamp(90px, 7vw, 160px); }
+.buttons            { width: clamp(100px, 8vw, 180px); }
+.stool              { width: clamp(180px, 16vw, 340px); }
+
+
+/* ---------- The clickbait jar ---------- */
+.jar {
+  width: clamp(140px, 12vw, 240px);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;       /* the only object that looks clickable */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.jar-img {
+  width: 100%;
+  height: auto;
+}
+
+/* The clickbait line, written on a paper scroll */
+.jar-label {
+  padding: 20px 30px;               /* air above and below, room for the rolled ends */
+  background: url("assets/icons/paper.png") center / 100% 100% no-repeat;
+  color: var(--ink);
+  font-family: var(--font-label);
+  font-size: 15px;
+  line-height: 1.15;
+  text-align: center;
+  width: 115%;                      /* a little wider than the jar, so it wraps less */
+  transform: rotate(-3deg);
+}
+
+/* In the Reveal the jar is brought forward, in front of the other objects */
+html.is-revealed .jar {
+  z-index: 9;                       /* above the darkness, so it can be seen */
+  transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* In the Fix the scroll lies flat: nothing to shout about */
+html[data-mode="good"] .jar.is-open {
+  cursor: default;                  /* already opened: nothing more to click */
+}
+html[data-mode="good"] .jar-label {
+  transform: none;
+}
+
+
+/* ---------- Alice ---------- */
+/* Fixed in the centre, in front of every object. She bobs gently. */
+.alice {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 5;
+  width: clamp(200px, 18vw, 360px);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  animation: bob 4s ease-in-out infinite;
+}
+
+.alice-size {
+  transform-origin: center;
+  will-change: transform;
+}
+
+.alice-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: var(--grade) drop-shadow(0 40px 30px rgba(12, 8, 16, 0.45));
+}
+
+@keyframes bob {
+  0%, 100% { transform: translate(-50%, -50%) rotate(-2deg); }
+  50%      { transform: translate(-50%, calc(-50% - 14px)) rotate(2deg); }
+}
+
+/* z z z: three letters that float up one after another while she dozes.
+   It sits outside the stage (which gets blurry and dark when she dozes),
+   and the JS puts it by Alice's head.                                   */
+.zzz {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 46;
+  font-family: var(--font-title);
+  font-size: 84px;
+  line-height: 1;
+  color: var(--paper);
+  /* a dark halo all around, so the letters stand out on the dim scene */
+  text-shadow:
+    0 0 3px var(--ink),
+    0 0 10px rgba(13, 8, 6, 0.9),
+    0 6px 24px rgba(13, 8, 6, 0.8);
+  opacity: 0;
+  transition: opacity 0.5s;
+  pointer-events: none;
+}
+.zzz span {
+  position: absolute;
+  animation: float-up 2.4s ease-out infinite;
+}
+.zzz span:nth-child(2) { animation-delay: 0.8s; font-size: 0.8em; }
+.zzz span:nth-child(3) { animation-delay: 1.6s; font-size: 0.6em; }
+
+@keyframes float-up {
+  0%   { transform: translate(0, 0);        opacity: 0; }
+  20%  {                                     opacity: 1; }
+  100% { transform: translate(50px, -120px); opacity: 0; }
+}
+
+html.is-sleepy .zzz {
+  opacity: 1;
+}
+
+
+/* ---------- Light and darkness ---------- */
+.light,
+.vignette,
+.darkness {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;   /* clicks go through to the objects */
+}
+
+/* The daylight from the opening of the hole, above */
+.light {
+  z-index: 6;
+  background: radial-gradient(ellipse at 50% -15%, rgba(255, 196, 120, 0.45), transparent 60%);
+  mix-blend-mode: soft-light;
+}
+
+/* Dark edges, like an old wide-angle lens; --vig shrinks as you fall */
+.vignette {
+  z-index: 7;
+  background: radial-gradient(
+    ellipse at center,
+    transparent var(--vig),
+    rgba(13, 8, 6, 0.95) calc(var(--vig) + 50%)
+  );
+}
+
+/* Everything dims evenly */
+.darkness {
+  z-index: 8;
+  background: #0d0806;
+  opacity: 0;
+}
+
+
+/* ---------- "Loading more…" ---------- */
+.loading-more {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  z-index: 9;
+  margin: 0;
+  padding: 10px 26px;
+  border-radius: 999px;
+  background: rgba(242, 232, 213, 0.85);
+  color: var(--ink);
+  font-family: var(--font-label);
+  font-size: 18px;
+  letter-spacing: 0.01em;
+  transform: translate(-50%, 20px);
+  opacity: 0;
+  transition: opacity 0.4s, transform 0.4s;
+  pointer-events: none;
+}
+.loading-more.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+/* the three dots blink one after the other */
+.loading-more span {
+  animation: blink 1.2s infinite;
+}
+.loading-more span:nth-child(2) { animation-delay: 0.2s; }
+.loading-more span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes blink {
+  0%, 100% { opacity: 0.2; }
+  50%      { opacity: 1; }
+}
+
+
+/* ---------- Alice's sleepy thoughts ---------- */
+.doze-bubble {
+  position: fixed;
+  top: 22%;
+  left: 50%;
+  z-index: 45;
+  margin: 0;
+  padding: 22px 40px;               /* same paper scroll as the jar label */
+  background: url("assets/icons/paper.png") center / 100% 100% no-repeat;
+  color: var(--ink);
+  font-family: var(--font-title);
+  font-size: 18px;
+  line-height: 1.15;
+  white-space: nowrap;
+  transform: translateX(-50%) rotate(2deg);
+  opacity: 0;
+  transition: opacity 1s;
+  pointer-events: none;
+}
+.doze-bubble.is-visible {
+  opacity: 1;
+}
+
+
+/* ---------- The fake scrollbar (dark mode) ---------- */
+.fake-scrollbar {
+  position: fixed;
+  top: 105px;
+  right: 10px;
+  bottom: 16px;
+  z-index: 40;
+  width: 8px;
+  border-radius: 8px;
+  background: rgba(242, 232, 213, 0.15);
+}
+.fake-thumb {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 60px;
+  border-radius: 8px;
+  background: rgba(242, 232, 213, 0.7);
+}
+html[data-mode="good"] .fake-scrollbar {
+  display: none;
+}
+
+
+/* ---------- The honest depth meter (Fix) ----------
+   Same place and size as the fake scrollbar, but it tells the truth:
+   the fill shows how far you've fallen, and the label travels with it. */
+.depth-meter {
+  position: fixed;
+  top: 105px;
+  right: 10px;
+  bottom: 16px;
+  z-index: 40;
+  display: none;
+  width: 8px;
+}
+html[data-mode="good"] .depth-meter {
+  display: block;
+}
+.depth-track {
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  background: rgba(242, 232, 213, 0.2);
+  overflow: hidden;
+}
+.depth-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 0%;
+  background: var(--paper);
+}
+.depth-label {
+  position: absolute;
+  top: 0;
+  right: 18px;
+  margin: 0;
+  font-family: var(--font-label);
+  font-size: 18px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 10px rgba(13, 8, 6, 0.8);
+  transform: translateY(-50%);
+}
+
+
+/* ============================================================
+   FIX: the landing at the real bottom
+   ============================================================ */
+.landing {
+  position: absolute;
+  left: 50%;
+  bottom: 40px;
+  z-index: 10;
+  width: min(560px, calc(100vw - 80px));
+  box-sizing: border-box;
+  padding: 26px 30px;
+  border: 1.5px solid var(--paper);
+  border-radius: 16px;
+  background: rgba(13, 8, 6, 0.8);
+  transform: translate(-50%, 30px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s, transform 0.6s;
+}
+.landing.is-visible {
+  transform: translate(-50%, 0);
+  opacity: 1;
+  pointer-events: auto;
+}
+.landing-title {
+  margin: 0 0 8px;
+  font-family: var(--font-title);
+  font-size: 30px;
+  font-weight: normal;
+}
+/* the line from the book, in italics */
+.landing-quote {
+  margin: 0 0 8px;
+  font-style: italic;
+  line-height: 1.5;
+}
+.landing-text {
+  margin: 0;
+  line-height: 1.5;
+}
+.landing-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+
+
+/* Calmer page for people who turn off animations */
+@media (prefers-reduced-motion: reduce) {
+  .alice,
+  .zzz span {
+    animation: none;
+  }
+}

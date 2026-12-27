@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<!-- data-mode: "dark" = the trick (Experience and Reveal), "good" = the Fix -->
+<html lang="en" data-mode="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nothing but a Pack of Cards · Down the Rabbit-Hole</title>
+  <!-- keep your own meta description here -->
+  <meta name="description" content="">
+  <meta name="author" content="Selena Picardi">
+  <!-- shared by every page, then this chapter's own files -->
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="rabbit-hole.css">
+  <script src="site.js" defer></script>
+  <script src="rabbit-hole.js" defer></script>
+</head>
+<!-- data-chapter: this page's number in CHAPTERS (script.js). 0 = Before the Fall -->
+<body data-chapter="1">
+
+  <!-- ===================== NAV (on every page) ===================== -->
+  <!-- No title, no menu: only the chapters you've reached, centred.
+       The JS adds them (see CHAPTERS in script.js), so nobody knows
+       how many are left. -->
+  <header class="nav">
+    <ol class="progress" aria-label="Chapters you have reached"></ol>
+
+    <div class="nav-tools">
+      <!-- The pocket watch: time and clicks Wonderland took -->
+      <div class="watch" role="status" aria-label="Time and clicks spent">
+        <img class="watch-icon" src="assets/icons/watch.png" alt="">
+        <p class="watch-text">
+          <span class="watch-time">0m 00s</span>
+          <span class="watch-clicks">0 clicks</span>
+        </p>
+      </div>
+
+      <!-- The looking-glass: an icon, no label. It only gives hints. -->
+      <button class="lens-button" type="button" aria-pressed="false" aria-label="Looking-glass">
+        <img src="assets/icons/looking-glass.png" alt="">
+      </button>
+    </div>
+  </header>
+
+
+  <main>
+    <!-- ===================== THE FALL ===================== -->
+    <section class="fall">
+      <div class="stage">
+
+        <!-- Background: the dirt (zooms in) -->
+        <div class="bg"></div>
+
+        <!-- Objects, in order of depth: far ones (small depth) first, close ones last.
+             data-spin = degrees turned per screen scrolled -->
+      <img class="object armoire" src="assets/img/rabbit-hole/armoire.png"
+           alt="An old carved wooden armoire" data-depth="0.35">
+      <img class="object cupboard" src="assets/img/rabbit-hole/cupboard.png"
+           alt="A painted glass-fronted cabinet" data-depth="0.4">
+      <img class="object grandfather-clock" src="assets/img/rabbit-hole/grandfather-clock.png"
+           alt="A grandfather clock" data-depth="0.45">
+      <img class="object couch-red" src="assets/img/rabbit-hole/couch-red.png"
+           alt="A red velvet chaise longue" data-depth="0.5">
+      <img class="object couch-green" src="assets/img/rabbit-hole/couch-green.png"
+           alt="A green velvet sofa" data-depth="0.55">
+      <img class="object chair-twisted" src="assets/img/rabbit-hole/chair-twisted.png"
+           alt="A chair with twisted, melting legs" data-depth="0.6">
+      <img class="object harp" src="assets/img/rabbit-hole/harp.png"
+           alt="A small golden harp" data-depth="0.6">
+      <img class="object chair-legs" src="assets/img/rabbit-hole/chair-legs.png"
+           alt="A chair standing on human legs" data-depth="0.65">
+      <img class="object frame" src="assets/img/rabbit-hole/frame.png"
+           alt="An empty gilded picture frame" data-depth="0.7" data-spin="20">
+      <img class="object lamp" src="assets/img/rabbit-hole/lamp.png"
+           alt="An old stained-glass table lamp" data-depth="0.7">
+      <img class="object cage" src="assets/img/rabbit-hole/cage.png"
+           alt="An empty birdcage" data-depth="0.75">
+      <img class="object books" src="assets/img/rabbit-hole/books.png"
+           alt="A stack of old books" data-depth="0.75" data-spin="15">
+      <img class="object phonograph" src="assets/img/rabbit-hole/phonograph.png"
+           alt="A gramophone with a brass horn" data-depth="0.8">
+      <img class="object typewriter" src="assets/img/rabbit-hole/typewriter.png"
+           alt="An old typewriter" data-depth="0.85">
+      <img class="object teapot-phone" src="assets/img/rabbit-hole/teapot-phone.png"
+           alt="A teapot shaped like a telephone" data-depth="0.9">
+      <img class="object narghile" src="assets/img/rabbit-hole/narghile.png"
+           alt="A hookah pipe" data-depth="0.9">
+      <img class="object parasol" src="assets/img/rabbit-hole/parasol.png"
+           alt="A lace parasol" data-depth="0.95" data-spin="30">
+      <img class="object watering-can" src="assets/img/rabbit-hole/watering-can.png"
+           alt="A pink watering can" data-depth="0.95" data-spin="25">
+      <img class="object teaset" src="assets/img/rabbit-hole/teaset.png"
+           alt="A tea set on a tray" data-depth="1.0">
+      <img class="object bottles" src="assets/img/rabbit-hole/bottles.png"
+           alt="Small glass bottles" data-depth="1.0">
+      <img class="object candle" src="assets/img/rabbit-hole/candle.png"
+           alt="A candle in a brass holder" data-depth="1.0" data-spin="30">
+      <img class="object chess-globe" src="assets/img/rabbit-hole/chess-globe.png"
+           alt="A chess piece next to a globe" data-depth="1.05">
+      <img class="object clock-dali" src="assets/img/rabbit-hole/clock-dali.png"
+           alt="A melting clock" data-depth="1.05" data-spin="25">
+      <img class="object teacup-headphones" src="assets/img/rabbit-hole/teacup-headphones.png"
+           alt="A teacup wearing headphones" data-depth="1.1">
+      <img class="object teacup-fish" src="assets/img/rabbit-hole/teacup-fish.png"
+           alt="A teacup with a fish swimming in it" data-depth="1.1">
+      <img class="object teacup-broken" src="assets/img/rabbit-hole/teacup-broken.png"
+           alt="A broken teacup" data-depth="1.15" data-spin="40">
+      <img class="object teacup-pour" src="assets/img/rabbit-hole/teacup-pour.png"
+           alt="A teapot pouring tea into a cup" data-depth="1.15">
+      <img class="object stop-watch" src="assets/img/rabbit-hole/stop-watch.png"
+           alt="An old pocket watch" data-depth="1.2" data-spin="45">
+      <img class="object binoculars" src="assets/img/rabbit-hole/binoculars.png"
+           alt="Old brass opera glasses" data-depth="1.2" data-spin="30">
+      <img class="object magnifying-glass" src="assets/img/rabbit-hole/magnifying-glass.png"
+           alt="A magnifying glass" data-depth="1.25" data-spin="50">
+      <img class="object ink-quill" src="assets/img/rabbit-hole/ink-quill.png"
+           alt="An inkwell with a quill pen" data-depth="1.25" data-spin="35">
+      <img class="object rose" src="assets/img/rabbit-hole/rose.png"
+           alt="A single red rose" data-depth="1.3" data-spin="60">
+      <img class="object chess-king" src="assets/img/rabbit-hole/chess-king.png"
+           alt="A chess king" data-depth="1.3" data-spin="40">
+      <img class="object chess-queen" src="assets/img/rabbit-hole/chess-queen.png"
+           alt="A chess queen" data-depth="1.35" data-spin="45">
+      <img class="object buttons" src="assets/img/rabbit-hole/buttons.png"
+           alt="A scatter of old buttons" data-depth="1.4" data-spin="70">
+      <img class="object stool" src="assets/img/rabbit-hole/stool.png"
+           alt="A stool standing on striped-stocking legs" data-depth="1.5">
+
+        <!-- The clickbait jar: a button, so it also works with the keyboard -->
+        <button class="object jar" type="button" data-depth="0.5">
+          <img class="jar-img" src="assets/img/rabbit-hole/jam-full.png" alt="A jar of orange marmalade">
+          <span class="jar-label">You’ll never guess what’s inside!</span>
+        </button>
+
+        <!-- Alice stays in the centre: the world moves, she doesn't -->
+        <div class="alice">
+          <!-- the inner box is scaled by the JS: big at the top, smaller as she falls -->
+          <div class="alice-size">
+            <img class="alice-img" src="assets/img/rabbit-hole/alice-falling.png" alt="Alice, falling">
+          </div>
+        </div>
+
+        <!-- Light and darkness, on top of everything -->
+        <div class="light"></div>
+        <div class="vignette"></div>
+        <div class="darkness"></div>
+
+        <!-- "Loading more…": appears just before the page loops back -->
+        <p class="loading-more">Loading more<span>.</span><span>.</span><span>.</span></p>
+
+        <!-- Reveal: tags that point at the real tricks (placed by the JS) -->
+        <p class="reveal-tag tag-jar">Clickbait: the label isn’t the content</p>
+        <p class="reveal-tag tag-scroll">Fake scrollbar: it jumps back</p>
+        <p class="reveal-tag tag-alice">Moving isn’t getting anywhere</p>
+
+        <!-- Fix: the real bottom of the hole -->
+        <div class="landing">
+          <!-- from the book, Chapter I -->
+          <h2 class="landing-title">Thump! thump!</h2>
+          <p class="landing-quote">“…down she came upon a heap of sticks and dry leaves, and the fall was over.”</p>
+          <p class="landing-text">You fell about 4,000 miles, and you always knew how far was left.</p>
+          <div class="landing-actions">
+            <!-- the next chapter: create hall-of-doors.html when you build it -->
+            <a class="button" href="hall-of-doors.html">Follow the White Rabbit →</a>
+            <button class="link-button see-trap" type="button">See the trap again</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+
+  <!-- Alice's sleepy thoughts (outside the stage, so they don't get blurred) -->
+  <p class="doze-bubble" aria-live="polite"></p>
+  <span class="zzz" aria-hidden="true"><span>z</span><span>z</span><span>z</span></span>
+
+  <!-- The fake scrollbar (dark mode): it lies about where you are -->
+  <div class="fake-scrollbar" aria-hidden="true"><div class="fake-thumb"></div></div>
+
+  <!-- The honest depth meter (Fix) -->
+  <div class="depth-meter" aria-hidden="true">
+    <div class="depth-track"><div class="depth-fill"></div></div>
+    <p class="depth-label">0 miles</p>
+  </div>
+
+
+  <!-- ===================== REVEAL PANEL ===================== -->
+  <aside class="reveal-panel" tabindex="-1" aria-labelledby="reveal-title">
+    <!-- the scroll box is transparent; the paper is this inner sheet -->
+    <div class="panel-paper">
+      <p class="panel-kicker">What just happened</p>
+      <p class="panel-how"></p>
+      <h2 class="panel-title" id="reveal-title">Infinite scroll</h2>
+      <!-- epigraph from the book, Chapter I -->
+      <blockquote class="panel-epigraph">
+        <p>“Down, down, down. Would the fall never come to an end!”</p>
+        <cite>Lewis Carroll, 1865</cite>
+      </blockquote>
+      <p class="panel-chapter">Down the Rabbit-Hole</p>
+
+      <p class="panel-text">
+        A feed with no bottom never gives you a reason to stop. There is always a little more,
+        nothing tells you that you're done, and the page hides how far you've gone.
+        So you keep going, a little longer, then a little longer.
+      </p>
+
+      <h3 class="panel-heading">Tricks used</h3>
+      <!-- what you found with the looking-glass, and what you missed -->
+      <p class="panel-spotted"></p>
+      <ol class="panel-list">
+        <li data-trick="infinite"><strong>Infinite scroll:</strong> the fall never ends, and nothing tells you to stop.</li>
+        <li data-trick="clickbait"><strong>Clickbait jar:</strong> the label promised something; the jar was empty.</li>
+        <li data-trick="scrollbar"><strong>Fake scrollbar:</strong> it said you were nearly there, then jumped back.</li>
+      </ol>
+
+      <h3 class="panel-heading">Heuristic broken</h3>
+      <p class="panel-heuristic">Visibility of system status</p>
+      <p class="panel-text">
+        A design should always tell people what is going on: where they are, and how much is left.
+      </p>
+
+      <button class="button see-fix" type="button">See the fix</button>
+    </div>
+  </aside>
+
+
+  <!-- X-ray: the truth behind the trick. This layer is only visible inside
+       the looking-glass (it's cut to the lens circle with clip-path). -->
+  <div class="xray" aria-hidden="true">
+    <img class="xray-jar" src="assets/img/rabbit-hole/jam-empty.png" alt="">
+    <p class="xray-note xray-jar-note">empty</p>
+    <p class="xray-note xray-scroll-note"></p>
+    <p class="xray-note xray-alice-note">0 miles fallen</p>
+    <!-- the "seen N times" notes for the objects are added by the JS -->
+  </div>
+
+  <!-- The looking-glass lens: follows the cursor and x-rays the page -->
+  <div class="lens" aria-hidden="true"><p class="lens-hint">Look closer…</p></div>
+
+  <!-- Film grain over the whole site: keep it as the last element in <body> -->
+  <div class="grain"></div>
+
+</body>
+</html>

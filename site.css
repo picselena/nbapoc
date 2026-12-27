@@ -1,0 +1,695 @@
+/* ============================================================
+   Nothing but a Pack of Cards — site.css
+   Everything every page shares: fonts, colours, the nav, the watch,
+   the looking-glass, the Reveal panel and tags, buttons, the grain.
+   Each chapter adds its own file (for example rabbit-hole.css).
+   ============================================================ */
+
+/* ---------- Fonts ----------
+   Three voices: Wonderland speaks in Henny Penny (titles) and Fraunces
+   (short, loud text); the truth speaks in Atkinson Hyperlegible (anything
+   that explains). The font files live in assets/fonts/.
+   @font-face gives each one a name you can use with font-family.     */
+@font-face {
+  font-family: "Henny Penny";
+  src: url("assets/fonts/HennyPenny-Regular.ttf") format("truetype");
+  font-display: swap; /* show a fallback font until this one has loaded */
+}
+
+/* Fraunces is a "variable" font: one file holds every weight */
+@font-face {
+  font-family: "Fraunces";
+  src: url("assets/fonts/fraunces.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fraunces";
+  src: url("assets/fonts/fraunces-italic.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Atkinson Hyperlegible: one file per style */
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("assets/fonts/AtkinsonHyperlegible-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("assets/fonts/AtkinsonHyperlegible-Bold.ttf") format("truetype");
+  font-weight: bold;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("assets/fonts/AtkinsonHyperlegible-Italic.ttf") format("truetype");
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("assets/fonts/AtkinsonHyperlegible-BoldItalic.ttf") format("truetype");
+  font-weight: bold;
+  font-style: italic;
+  font-display: swap;
+}
+
+
+/* ---------- Shared values ---------- */
+:root {
+  /* The "70s editorial" grade: warm, rich colour, soft contrast */
+  --grade: sepia(0.25) saturate(1.35) hue-rotate(-8deg) contrast(0.92) brightness(0.96);
+
+  --font-title: "Henny Penny", Georgia, serif;              /* titles */
+  --font-label: "Fraunces", Georgia, serif;                 /* short, loud text */
+  --font-text: "Atkinson Hyperlegible", Arial, sans-serif;  /* anything that explains */
+
+  --ink: #1e1a17;
+  --paper: #f2e8d5;
+  --marmalade: #f2a516;
+}
+
+body {
+  margin: 0;
+  background: #0d0806; /* almost black, warm: the bottom of the hole */
+  color: var(--paper);
+  font-family: var(--font-text);
+}
+
+/* Fraunces' chunky 70s look: heavy, with its "soft" and "wonky" settings on.
+   Font roles:  title font (Henny Penny) = titles, and Alice's sleepy thoughts;
+                fancy text (Fraunces)    = labels, subtitles, important bits;
+                readable (Atkinson)      = the body of every explanation.   */
+.reveal-tag,
+.watch-time,
+.watch-clicks,
+.panel-how,
+.panel-chapter,
+.panel-spotted,
+.button,
+.link-button,
+.panel-kicker,
+.panel-heading {
+  font-weight: 800;
+  font-variation-settings: "SOFT" 100, "WONK" 1;
+}
+
+/* Hide the browser's real scrollbar: our own bar is always in the same
+   place on the right. In the dark version it's the fake one that lies;
+   in the Fix it's the honest depth meter.                              */
+html {
+  scrollbar-width: none;            /* Firefox */
+}
+html::-webkit-scrollbar {
+  display: none;                    /* Chrome, Safari, Edge */
+}
+
+/* During the Reveal the page can't scroll: the fall is frozen */
+html.is-locked {
+  overflow: hidden;
+}
+
+
+/* ============================================================
+   NAV: fully transparent. Chapters in the centre, tools on the right.
+   ============================================================ */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;     /* the chapters always sit in the middle */
+  min-height: 100px;
+  padding: 4px 28px;
+  box-sizing: border-box;
+  background: transparent;
+  pointer-events: none;        /* the empty parts of the bar don't block clicks */
+  /* a soft shadow behind text, so it stays readable over the dirt */
+  text-shadow: 0 1px 10px rgba(13, 8, 6, 0.8);
+}
+.nav > * {
+  pointer-events: auto;
+}
+
+
+
+/* The chapters: flex + centre, so with 1, 2 or 3 chapters they
+   re-centre by themselves every time a new one appears */
+.progress {
+  display: flex;
+  align-items: flex-start;
+  gap: 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.progress-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;     /* icon on top, names centred under it */
+  align-items: center;
+  gap: 2px;
+  text-align: center;
+}
+
+/* The glass icons: translucent, so the hole shows through them */
+.progress-icon {
+  display: block;
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  opacity: 0.6;
+  transition: opacity 0.3s, transform 0.3s;
+}
+/* Past chapters sit in a box as tall as the current icon,
+   so all the icons line up on the same centre line */
+.progress-step a {
+  display: flex;
+  align-items: center;
+  height: 56px;
+}
+
+.progress-step a:hover .progress-icon,
+.progress-step a:focus-visible .progress-icon {
+  opacity: 0.95;
+  transform: translateY(-2px);
+}
+.progress-step.is-current .progress-icon {
+  width: 56px;
+  height: 56px;
+  opacity: 0.9;
+}
+
+/* A chapter you've just reached arrives with a small drop */
+.progress-step.is-new {
+  animation: arrive 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes arrive {
+  from { opacity: 0; transform: translateY(-16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.progress-names {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.1;
+}
+
+/* All the nav text is in the title font (Henny Penny) */
+.progress-book {
+  font-family: var(--font-title);
+  font-size: 18px;
+}
+
+/* The design name stays hidden until the trick is revealed */
+.progress-design {
+  font-family: var(--font-label);
+  font-weight: 400;
+  font-variation-settings: "SOFT" 100, "WONK" 1;
+  font-size: 14px;
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+html.is-revealed .progress-design,
+html[data-mode="good"] .progress-design {
+  opacity: 0.8;
+}
+
+/* Past chapters: just the icon; the names appear on hover */
+.progress-tooltip {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 10px;
+  background: rgba(13, 8, 6, 0.85);
+  white-space: nowrap;
+  transform: translateX(-50%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+.progress-step a:hover + .progress-tooltip,
+.progress-step a:focus-visible + .progress-tooltip {
+  opacity: 1;
+}
+.progress-tooltip .progress-design {
+  opacity: 0.8;
+}
+
+/* Tools on the right, outside the centred flow */
+.nav-tools {
+  position: absolute;
+  top: 50%;
+  right: 28px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  transform: translateY(-50%);
+}
+
+/* The watch: icon, with the time next to it and the clicks under the time */
+.watch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* In the Fix the watch is stopped (no time is being lost) and the
+   looking-glass has nothing to see through: both dim to show it. */
+.watch,
+.lens-button {
+  transition: opacity 0.6s;
+}
+html[data-mode="good"] .watch,
+html[data-mode="good"] .lens-button {
+  opacity: 0.45;
+}
+.watch-icon {
+  width: 84px;
+  height: 84px;
+  object-fit: contain;
+}
+.watch-text {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums; /* numbers don't jump around as they change */
+}
+.watch-time {
+  font-family: var(--font-label);
+  font-size: 22px;
+}
+.watch-clicks {
+  font-family: var(--font-label);
+  font-size: 15px;
+  opacity: 0.85;
+}
+
+/* The looking-glass: just the icon */
+.lens-button {
+  display: grid;
+  place-items: center;
+  width: 124px;
+  height: 124px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+.lens-button img {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  opacity: 0.85;
+  transition: transform 0.3s, opacity 0.3s;
+}
+.lens-button:hover img {
+  opacity: 1;
+  transform: rotate(-12deg);
+}
+.lens-button[aria-pressed="true"] img {
+  opacity: 1;
+  transform: rotate(-12deg) scale(1.1);
+}
+
+/* Visible keyboard focus on everything you can tab to */
+.nav a:focus-visible,
+.lens-button:focus-visible,
+.button:focus-visible,
+.link-button:focus-visible,
+.jar:focus-visible {
+  outline: 2px solid var(--paper);
+  outline-offset: 4px;
+}
+
+/* After a minute, the lens pulses to say "try me" */
+.lens-button.is-pulsing {
+  animation: pulse 1.4s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(242, 232, 213, 0.6); }
+  50%      { box-shadow: 0 0 0 10px rgba(242, 232, 213, 0); }
+}
+
+
+/* ============================================================
+   REVEAL
+   ============================================================ */
+
+/* Tags pointing at the real tricks: hidden until the Reveal */
+/* banner.png is a 16:9 image with the banner across its middle.
+   The tag keeps that shape (so the banner never stretches), and the
+   padding keeps the text inside the banner, away from the gold ends.
+   Long text wraps onto two lines instead of running off the edges.   */
+.reveal-tag {
+  position: absolute;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  width: 300px;
+  aspect-ratio: 16 / 9;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0 58px;                  /* px, not %: % padding is measured on the page, not the tag */
+  background: url("assets/icons/banner.png") center / contain no-repeat;
+  color: var(--ink);
+  font-family: var(--font-label);
+  font-size: 15px;
+  line-height: 1.15;
+  text-align: center;
+  text-wrap: balance;               /* two lines of similar length, no lonely last word */
+  opacity: 0;
+  transition: opacity 0.6s;
+  pointer-events: none;
+}
+html.is-revealed .reveal-tag.is-placed {
+  opacity: 1;
+}
+
+/* The side panel: the explanation, written on a sheet of blue paper.
+   The panel is a transparent scroll box that reaches the top of the
+   screen; the paper starts just below the nav. When you scroll the text,
+   the paper slides up under the nav, and only that part (under the watch
+   and the looking-glass) is blurred. The dirt behind stays sharp.        */
+.reveal-panel {
+  position: fixed;
+  top: 0;
+  right: 24px;
+  z-index: 45;                      /* below the nav (50): the watch sits on top of the paper */
+  width: min(580px, calc(100vw - 48px));
+  max-height: calc(100vh - 20px);
+  box-sizing: border-box;
+  padding-top: 105px;               /* the paper starts below the nav */
+  overflow-y: auto;
+  scrollbar-width: none;
+  filter: drop-shadow(0 18px 30px rgba(13, 8, 6, 0.55));
+  transform: translateX(calc(100% + 40px));  /* hidden off the right edge */
+  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+  outline: none;
+  --paper-y: 105px;                 /* where the paper's top edge is: set by the JS */
+}
+.reveal-panel::-webkit-scrollbar {
+  display: none;
+}
+html.is-revealed .reveal-panel {
+  transform: translateX(0);
+}
+
+/* The blur under the nav: a strip as tall as the nav that stays at the
+   top of the panel. Its mask hides it above the paper's top edge, so it
+   only ever blurs the paper, never the dirt.                            */
+.reveal-panel::before {
+  content: "";
+  display: block;
+  position: sticky;
+  top: -105px;                      /* sticky counts from inside the padding: -105px = the top of the screen */
+  z-index: 1;
+  height: 165px;                    /* the nav (105px) plus 60px where the blur fades out */
+  margin: -105px 4% -60px;          /* takes up no space in the panel */
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+  /* two masks at once: the first hides the strip above the paper's top edge
+     (so the dirt is never blurred), the second fades the blur out gradually
+     below the nav, so there's no hard line */
+  mask-image:
+    linear-gradient(to bottom, transparent var(--paper-y), black var(--paper-y)),
+    linear-gradient(to bottom, black 45%, rgba(0, 0, 0, 0.6) 63%, transparent 100%);
+  mask-composite: intersect;
+  -webkit-mask-image:
+    linear-gradient(to bottom, transparent var(--paper-y), black var(--paper-y)),
+    linear-gradient(to bottom, black 45%, rgba(0, 0, 0, 0.6) 63%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  pointer-events: none;
+}
+
+.panel-paper {
+  box-sizing: border-box;
+  /* paper-blue.png has empty space around the sheet, and torn edges:
+     the padding keeps the text and the button well inside the paper */
+  padding: 70px 100px 80px;
+  background: url("assets/icons/paper-blue.png") center / 100% 100% no-repeat;
+  color: var(--ink);
+  font-size: 15px;
+}
+
+.panel-kicker {
+  margin: 0 0 6px;
+  font-family: var(--font-label);
+  font-size: 15px;
+  letter-spacing: 0.01em;
+  opacity: 0.7;
+}
+.panel-how {
+  margin: 0 0 12px;
+  font-family: var(--font-label);
+  font-style: italic;
+  color: #8a3b12;                   /* a dark marmalade, readable on the light paper */
+}
+.panel-title {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: 32px;
+  font-weight: normal;
+}
+/* A line from the book, under the title */
+.panel-epigraph {
+  margin: 6px 0 12px;
+  font-family: var(--font-text);
+  font-style: italic;
+}
+.panel-epigraph p {
+  margin: 0;
+}
+.panel-epigraph cite {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--font-label);
+  font-style: normal;
+  font-size: 13px;
+  opacity: 0.7;
+}
+
+.panel-chapter {
+  margin: 2px 0 12px;
+  font-family: var(--font-label);
+  opacity: 0.7;
+}
+.panel-heading {
+  margin: 18px 0 6px;
+  font-family: var(--font-label);
+  font-size: 15px;
+  letter-spacing: 0.01em;
+  opacity: 0.7;
+}
+.panel-text {
+  margin: 0;
+  line-height: 1.5;
+}
+.panel-list {
+  margin: 0;
+  padding-left: 20px;
+  line-height: 1.5;
+}
+.panel-list strong {
+  font-family: var(--font-text);    /* bold, but in the readable font */
+  font-weight: bold;
+}
+.panel-heuristic {
+  margin: 0 0 6px;
+  font-family: var(--font-label);
+  font-weight: 800;
+  font-variation-settings: "SOFT" 100, "WONK" 1;
+  font-size: 21px;
+}
+
+/* Buttons */
+.button {
+  display: inline-block;
+  margin-top: 26px;
+  padding: 14px 26px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-label);
+  font-size: 20px;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  cursor: pointer;
+}
+/* On the light paper the button flips: dark ink, light text */
+.reveal-panel .button {
+  width: 100%;
+  margin-top: 18px;
+  background: var(--ink);
+  color: var(--paper);
+}
+.reveal-panel .button:focus-visible {
+  outline-color: var(--ink);
+}
+.link-button {
+  border: 0;
+  background: none;
+  color: var(--paper);
+  font-family: var(--font-label);
+  font-size: 19px;
+  letter-spacing: 0.01em;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+
+/* ============================================================
+   THE LOOKING-GLASS LENS
+   A circle that follows the cursor. backdrop-filter changes how
+   everything behind it looks: in black and white, sharper, as if
+   you were seeing the page as it really is.
+   ============================================================ */
+.lens {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 70;
+  width: 240px;
+  height: 240px;
+  border: 3px solid var(--paper);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px rgba(13, 8, 6, 0.6), 0 10px 40px rgba(0, 0, 0, 0.5);
+  backdrop-filter: grayscale(1) contrast(1.3) brightness(1.2);
+  -webkit-backdrop-filter: grayscale(1) contrast(1.3) brightness(1.2);
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;   /* clicks go through the lens */
+}
+html.lens-on .lens {
+  display: flex;
+}
+html.is-revealed .lens {
+  display: none;
+}
+.lens-hint {
+  margin: 0 0 28px;
+  padding: 4px 10px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-label);
+  font-weight: 800;
+  font-variation-settings: "SOFT" 100, "WONK" 1;
+  font-size: 15px;
+}
+
+
+/* ---------- X-ray: what the lens sees ----------
+   A layer over the whole page, cut to the lens circle. --lx and --ly
+   (the cursor position) are set by the JS.                            */
+.xray {
+  position: fixed;
+  inset: 0;
+  z-index: 47;
+  display: none;
+  pointer-events: none;
+  clip-path: circle(117px at var(--lx, -500px) var(--ly, -500px));
+}
+html.lens-on:not(.is-revealed)[data-mode="dark"] .xray {
+  display: block;
+}
+
+.xray-note {
+  position: absolute;
+  top: 0;
+  left: 0;
+  margin: 0;
+  padding: 3px 9px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-label);
+  font-weight: 800;
+  font-variation-settings: "SOFT" 100, "WONK" 1;
+  font-size: 14px;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);  /* the JS gives the centre point */
+}
+
+/* When the lens spots a trick, its ring flashes */
+.lens.is-spotting {
+  animation: spotted 0.9s ease-out;
+}
+@keyframes spotted {
+  0%   { box-shadow: 0 0 0 0 rgba(242, 232, 213, 0.9), 0 10px 40px rgba(0, 0, 0, 0.5); }
+  100% { box-shadow: 0 0 0 26px rgba(242, 232, 213, 0), 0 10px 40px rgba(0, 0, 0, 0.5); }
+}
+
+/* In the Reveal panel: every trick says whether you spotted it with the lens */
+.panel-list li::after {
+  font-family: var(--font-label);
+  font-weight: 800;
+  font-variation-settings: "SOFT" 100, "WONK" 1;
+  white-space: nowrap;
+}
+.panel-list li.is-spotted::after {
+  content: "  \2713 spotted";
+  color: #2f6b3a;                   /* a dark green tick */
+}
+.panel-list li.is-missed::after {
+  content: "  \2717 missed";
+  color: #8a3b12;                   /* dark marmalade */
+  opacity: 0.8;
+}
+.panel-spotted {
+  margin: 0 0 8px;
+  font-family: var(--font-label);
+  font-style: italic;
+}
+
+
+/* ============================================================
+   FILM GRAIN (over the whole site)
+   ============================================================ */
+.grain {
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.13;
+  pointer-events: none;
+  z-index: 1000;
+  animation: grain 0.6s steps(6) infinite;
+}
+@keyframes grain {
+  0%   { transform: translate(0, 0); }
+  20%  { transform: translate(-6%, 4%); }
+  40%  { transform: translate(5%, -7%); }
+  60%  { transform: translate(-3%, 8%); }
+  80%  { transform: translate(7%, 2%); }
+  100% { transform: translate(-4%, -5%); }
+}
+
+
+
+/* ============================================================
+   ACCESSIBILITY: people who turn off animations in their system
+   settings get a calmer page (no grain flicker, no pulsing)
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  .grain,
+  .lens-button.is-pulsing {
+    animation: none;
+  }
+}
