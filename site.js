@@ -48,6 +48,7 @@ function saveLedger() {
 }
 
 function showLedger() {
+  if (!watchTime) return;   // a page without a watch
   const minutes = Math.floor(ledger.seconds / 60);
   const seconds = String(ledger.seconds % 60).padStart(2, '0'); // 5 → "05"
   watchTime.textContent = `${minutes}m ${seconds}s`;
@@ -74,7 +75,9 @@ document.addEventListener('click', function () {
 showLedger();
 
 // If the watch icon isn't in assets/icons yet, hide the broken image
-watchIcon.addEventListener('error', function () { watchIcon.style.visibility = 'hidden'; });
+if (watchIcon) {
+  watchIcon.addEventListener('error', function () { watchIcon.style.visibility = 'hidden'; });
+}
 
 
 // ---------- 2. The chapters in the nav ----------
@@ -99,6 +102,7 @@ const reached = Math.max(reachedBefore, current);
 localStorage.setItem(REACHED_KEY, reached);
 
 function buildNav() {
+  if (!progressList) return;   // a page without the nav (the intro)
   progressList.innerHTML = '';
 
   CHAPTERS.slice(0, reached + 1).forEach(function (chapter, i) {
@@ -159,14 +163,16 @@ function setLens(on) {
   lensHint.textContent = root.dataset.mode === 'good' ? 'Nothing hidden here.' : 'Look closer\u2026';
 }
 
-lensButton.addEventListener('click', function () {
-  setLens(!lensIsOn());
-});
+if (lensButton) {
+  lensButton.addEventListener('click', function () {
+    setLens(!lensIsOn());
+  });
+}
 
 window.addEventListener('pointermove', function (event) {
   lensX = event.clientX;
   lensY = event.clientY;
-  if (!lensIsOn()) return;
+  if (!lensIsOn() || !lens) return;
 
   // The lens follows the cursor (240px wide, so move it by half to centre it)
   lens.style.transform = `translate(${lensX - 120}px, ${lensY - 120}px)`;
@@ -189,7 +195,7 @@ function restartLensPulse() {
 }
 setInterval(function () {
   const waited = (performance.now() - lensPulseStart) / 1000;
-  if (waited > LENS_PULSE && !lensIsOn() && !isPaused()) {
+  if (lensButton && waited > LENS_PULSE && !lensIsOn() && !isPaused()) {
     lensButton.classList.add('is-pulsing');
   }
 }, 1000);
@@ -241,7 +247,9 @@ function showSpotted() {
 }
 
 // The paper blurs only where it has slid up under the nav
-panel.addEventListener('scroll', function () {
-  // where the paper's top edge is now (it starts 105px down, below the nav)
-  panel.style.setProperty('--paper-y', `${Math.max(105 - panel.scrollTop, 0)}px`);
-});
+if (panel) {
+  panel.addEventListener('scroll', function () {
+    // where the paper's top edge is now (it starts 105px down, below the nav)
+    panel.style.setProperty('--paper-y', `${Math.max(105 - panel.scrollTop, 0)}px`);
+  });
+}
