@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<!-- The intro has no trick, so it's "good" from the start: the watch stays at zero -->
-<html lang="en" data-mode="good">
+<!-- The intro has no trick, but the watch runs here so you can see it at work.
+     It goes back to zero when Alice jumps into the hole. -->
+<html lang="en" data-mode="intro">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -22,10 +23,6 @@
   <div class="scene">
     <div class="garden" role="img" aria-label="A summer garden with a weeping willow, and a rabbit hole in the bank"></div>
 
-    <!-- Alice, dozing against the willow (the JS swaps her picture as she follows the rabbit) -->
-    <div class="alice-girl">
-      <img class="alice-girl-img" src="assets/img/before-the-fall/alice-sleeping.png" alt="Alice, asleep against the willow">
-    </div>
 
   </div>
 
@@ -35,50 +32,65 @@
 
     <header class="intro-title">
       <h1>Nothing but a Pack of Cards</h1>
-      <!-- the first page of the book -->
-      <p class="intro-quote">“and what is the use of a book,” thought Alice “without pictures or conversations?”</p>
+      <!-- the one wink: the number of chapters stays a secret -->
+      <p class="intro-quote">How many tricks are there? Nobody knows how deep the hole goes.</p>
     </header>
 
-    <!-- How it works, on the pink paper -->
+    <!-- The collage: papers.png (a blue paper over a pink one), with the text
+         written on top. Every position inside is in % of the picture, so it
+         all scales together. -->
     <div class="papers">
-    <section class="how" aria-labelledby="how-title">
-      <h2 class="how-title" id="how-title">How it works</h2>
+      <img class="papers-img" src="assets/img/before-the-fall/papers.png" alt="">
 
-      <ul class="how-list">
-        <li class="how-item">
-          <img class="how-icon" src="assets/icons/1-jam.png" alt="">
-          <p>Every chapter is an interface with a trick. Fall for it, then see how it works, and how it's done right.</p>
-        </li>
+      <!-- On the blue paper: what the site does, in plain words -->
+      <section class="pitch">
+        <p class="pitch-text">Follow <em>Alice</em> through <em>Wonderland</em> and learn to tell <strong class="word-good">good</strong> design from <strong class="word-bad">bad</strong> and <strong class="word-dark">dark</strong> design: first by falling for the tricks, then by seeing how they work, and finally by seeing them fixed.</p>
+      </section>
 
-        <li class="how-item">
-          <img class="how-icon" src="assets/icons/looking-glass.png" alt="">
-          <p>The looking-glass shows what's underneath. Use it to spot the tricks.</p>
-        </li>
+      <!-- On the pink paper: how it works -->
+      <section class="how" aria-labelledby="how-title">
+        <h2 class="how-title" id="how-title">How it works</h2>
 
-        <li class="how-item">
-          <img class="how-icon watch-icon" src="assets/icons/watch.png" alt="">
-          <div>
-            <p>The watch counts the time and the clicks Wonderland takes from you.</p>
-            <!-- the real watch: at zero, and stopped until you fall -->
-            <p class="watch-text"><span class="watch-time">0m 00s</span> · <span class="watch-clicks">0 clicks</span></p>
-          </div>
-        </li>
-      </ul>
+        <ul class="how-list">
+          <li class="how-item">
+            <p>Every chapter is an interface with <strong>a trick</strong>. You'll fall for it first, then see how it works, and finally how it's done right. <em>If you are a designer, that last part is for you: the honest way to build it.</em></p>
+          </li>
 
-      <!-- The button, on a paper tag, pinned over the bottom edge of the paper.
-           It appears after the rabbit has run past a few times. -->
-      <button class="follow" type="button">
+          <li class="how-item">
+            <p>The <strong>looking-glass</strong> shows what's underneath. Hold it still over anything suspicious to spot the trick.</p>
+          </li>
+
+          <li class="how-item">
+            <div>
+              <p>The <strong>watch</strong> counts the time and the clicks Wonderland takes from you. It stops whenever the trick does.</p>
+              <!-- the real watch: it runs here, and goes back to zero when you fall -->
+              <p class="watch-text"><span class="watch-time">0m 00s</span> · <span class="watch-clicks">0 clicks</span></p>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- The looking-glass, big, in the free corner of the pink paper
+           (bottom left, under the blue one) -->
+      <img class="papers-lens" src="assets/icons/looking-glass.png" alt="">
+
+      <!-- The yellow tag, pinned on the pink paper's corner.
+           Visible from the start (the "is-visible" class). -->
+      <button class="follow is-visible" type="button">
         <img class="follow-tag" src="assets/img/before-the-fall/tag.png" alt="">
         <span class="follow-text">Follow the White Rabbit</span>
       </button>
-    </section>
-
     </div>
 
   </main>
 
-  <!-- The White Rabbit runs across the garden now and then, in front of
-       everything. Click him to follow. -->
+  <!-- Alice and the White Rabbit are the front layer: in front of everything -->
+  <!-- Alice, dozing against the willow (the JS swaps her picture as she follows the rabbit) -->
+  <div class="alice-girl">
+    <img class="alice-girl-img" src="assets/img/before-the-fall/alice-sleeping.png" alt="Alice, asleep against the willow">
+  </div>
+
+  <!-- The White Rabbit runs across the garden now and then. Click him to follow. -->
   <button class="rabbit" type="button" aria-label="Follow the White Rabbit">
     <img class="rabbit-img" src="assets/img/before-the-fall/rabbit.png" alt="">
   </button>

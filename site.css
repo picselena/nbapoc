@@ -67,6 +67,11 @@
   --font-label: "Fraunces", Georgia, serif;                 /* short, loud text */
   --font-text: "Atkinson Hyperlegible", Arial, sans-serif;  /* anything that explains */
 
+  /* RULE FOR THE WHOLE SITE: the three kinds of design always have these colours */
+  --good: #2e6b34;   /* forest green */
+  --bad: #e0251b;    /* bright red */
+  --dark: #5c1a3e;   /* burgundy purple */
+
   --ink: #1e1a17;
   --paper: #f2e8d5;
   --marmalade: #f2a516;
@@ -643,7 +648,7 @@ html.lens-on:not(.is-revealed)[data-mode="dark"] .xray {
 }
 .panel-list li.is-spotted::after {
   content: "  \2713 spotted";
-  color: #2f6b3a;                   /* a dark green tick */
+  color: var(--good);               /* green: you saw it */
 }
 .panel-list li.is-missed::after {
   content: "  \2717 missed";
@@ -693,3 +698,15 @@ html.lens-on:not(.is-revealed)[data-mode="dark"] .xray {
     animation: none;
   }
 }
+
+
+/* ============================================================
+   GOOD, BAD AND DARK DESIGN: the same colours (and italics) everywhere.
+   Wrap the word in <strong class="word-good">, "word-bad" or "word-dark".
+   ============================================================ */
+.word-good,
+.word-bad,
+.word-dark { font-style: italic; }
+.word-good { color: var(--good); }
+.word-bad  { color: var(--bad); }
+.word-dark { color: var(--dark); }

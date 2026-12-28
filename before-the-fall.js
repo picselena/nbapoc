@@ -24,7 +24,7 @@ const rabbitBubble = document.querySelector('.rabbit-bubble');
 const RUN_TIME = 4300;      // ms for the rabbit to cross the screen
 const REST_TIME = 4000;     // ms between two runs
 const FIRST_RUN = 1500;     // ms before his first run
-const PASSES_FOR_BUTTON = 3; // runs before the button appears
+const PASSES_FOR_BUTTON = 0; // runs before the button appears (0 = there from the start)
 const HOPS = 9;             // hops per crossing
 const HOP_HEIGHT = 34;      // px
 
@@ -44,7 +44,9 @@ const RABBIT_TALK_TIME = 2600;   // ms he stays still, talking, before dashing o
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 
-// ---------- 3. The journey starts here: the watch goes back to zero ----------
+// ---------- 3. The journey starts here: the watch starts from zero ----------
+// It runs on this page (so you can see it at work), and goes back to zero
+// when Alice jumps into the hole: the real count starts with the fall.
 ledger = { seconds: 0, clicks: 0 };
 saveLedger();
 showLedger();
@@ -159,9 +161,13 @@ function seatAlice() {
   const p = feetAt(aliceActor, spot.x, spot.y);
   place(aliceActor, p.x, p.y, 1, 0, 1);
 }
+// Seat her as soon as her picture has a size (it may already be loaded,
+// or still loading), and again whenever the window changes
+if (aliceImg.complete) seatAlice();
 aliceImg.addEventListener('load', seatAlice);
+window.addEventListener('load', seatAlice);
 window.addEventListener('resize', seatAlice);
-seatAlice();
+requestAnimationFrame(seatAlice);
 
 
 // ---------- 7. The rabbit's normal runs, left to right ----------
@@ -245,7 +251,9 @@ function aliceFollows(hole, ground) {
       aliceImg.src = ALICE_DOWN;
       aliceImg.alt = 'Alice, jumping down the rabbit hole';
       suckIn(aliceActor, function () {
-        // Alice is in: straight on to the fall
+        // Alice is in: the watch goes back to zero, and straight on to the fall
+        ledger = { seconds: 0, clicks: 0 };
+        saveLedger();
         window.location.href = NEXT_PAGE;
       });
     });

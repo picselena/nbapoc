@@ -37,10 +37,12 @@ body {
 /* ---------- Alice ---------- */
 /* Placed by the JS: sitting against the willow, then running, then jumping */
 .alice-girl {
-  position: absolute;
+  position: fixed;
+  /* where she sits until the JS places her exactly (by the willow's trunk) */
   top: 0;
   left: 0;
-  z-index: 1;
+  transform: translate(28vw, 62vh);
+  z-index: 5;                  /* the front layer, with the rabbit */
   width: clamp(220px, 19vw, 400px);
   pointer-events: none;
   filter: drop-shadow(0 14px 10px rgba(12, 8, 16, 0.45));   /* light from above */
@@ -59,7 +61,7 @@ body {
   position: fixed;
   top: 0;
   left: 0;
-  z-index: 5;                  /* in front of the papers and the button */
+  z-index: 6;                  /* the front layer: in front of everything */
   width: clamp(170px, 14vw, 280px);
   padding: 0;
   border: 0;
@@ -90,7 +92,7 @@ body {
   gap: 10px;
   height: 100%;
   box-sizing: border-box;
-  padding: 9vh 24px 0;
+  padding: 8vh 24px 0;         /* the title's distance from the top */
   text-align: center;
   pointer-events: none;        /* clicks go through to the rabbit… */
 }
@@ -101,7 +103,7 @@ body {
 .intro-title h1 {
   margin: 0;
   font-family: var(--font-title);
-  font-size: clamp(42px, 5.6vw, 100px);
+  font-size: clamp(40px, min(5.6vw, 9vh), 100px);   /* shrinks on short screens too */
   font-weight: normal;
   line-height: 1;
   color: var(--paper);
@@ -109,126 +111,179 @@ body {
 }
 
 .intro-quote {
-  max-width: 34em;
   margin: 14px auto 0;
-  font-family: var(--font-label);
-  font-style: italic;
+  white-space: nowrap;              /* always on one line */
+  font-family: var(--font-label);   /* the hook, in the fancy text font */
   font-variation-settings: "SOFT" 100, "WONK" 1;
-  font-size: clamp(18px, 1.75vw, 27px);
+  font-weight: 600;
+  font-size: clamp(15px, 1.4vw, 24px);
   line-height: 1.4;
   color: var(--paper);
   text-shadow: 0 1px 12px rgba(13, 8, 6, 0.9);
 }
 
 
-/* ---------- How it works, on the pink paper ----------
-   Right of centre, high enough to leave the lawn free for the rabbit.
-   paper-pink.png has torn edges and empty space around the sheet:
-   the padding (in %, so it grows with the paper) keeps everything inside. */
+/* ---------- The collage: papers.png with the text on it ----------
+   The picture keeps its own shape; the pitch, "How it works" and the tag
+   are placed on it in % of its size, so everything scales together.
+   Font sizes use cqw: 1cqw = 1% of the collage's width.               */
 .papers {
-  --paper-w: clamp(360px, 25vw, 480px);   /* the width of the TEXT; the paper is bigger */
-  position: relative;
-  align-self: flex-end;
-  width: var(--paper-w);
-  margin-right: calc(2vw + var(--paper-w) * 0.6);
-  margin-top: 9vh;                 /* room for the paper above the text */
-}
-
-.how {
-  position: relative;
-  z-index: 0;
-  box-sizing: border-box;
-  padding: 8px 6px 10px;
-  color: var(--ink);
-  text-align: left;
-  transform: rotate(-1.5deg);
-}
-
-/* The paper itself is drawn BEHIND the text and much bigger than it
-   (it sticks out a lot, especially left and right, where the scan has the most empty space), so whatever the text's size,
-   the torn edges always stay well outside it.                          */
-.how::before {
-  content: "";
   position: absolute;
-  inset: -26% -60% -30% -62%;   /* above, right, below, left */
-  z-index: -1;
-  background: url("assets/img/before-the-fall/paper-pink.png") center / 100% 100% no-repeat;
-  filter: drop-shadow(0 18px 30px rgba(13, 8, 6, 0.55));
+  top: 22vh;
+  right: 14vw;
+  width: clamp(660px, 49vw, 1100px);
+  container-type: inline-size;
+  filter: drop-shadow(0 18px 30px rgba(13, 8, 6, 0.5));
+  /* all the text on the papers is in the fancy text font */
+  font-family: var(--font-label);
+  font-variation-settings: "SOFT" 100, "WONK" 1;
+  color: var(--ink);
+}
+.papers-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* The blue paper (top left, about 51% × 60% of the picture):
+   the pitch, centred on the paper, above the lace in its corner */
+.pitch {
+  position: absolute;
+  top: 17%;                    /* lower on the blue paper */
+  bottom: 45%;                 /* ends where the blue paper ends */
+  left: 5.5%;
+  width: 38%;
+  text-align: center;
+}
+/* An invisible wedge in the bottom-left corner, shaped like the lace:
+   the last lines flow around it, so they start further right and
+   never cover the lace. Tweak the polygon points to fit it better. */
+.pitch::before {
+  content: "";
+  float: left;
+  width: 100%;
+  height: 100%;
+  shape-outside: polygon(0 30%, 34% 100%, 0 100%);
+  shape-margin: 0.4em;
+}
+.pitch-text {
+  margin: 0;
+  font-size: clamp(14px, 2.1cqw, 23px);
+  line-height: 1.38;
+}
+.pitch-text strong {
+  font-weight: 700;
+}
+
+
+/* The pink paper (right, under the blue one): how it works, centred
+   on the part of the paper the blue one doesn't cover */
+.how {
+  position: absolute;
+  top: 17%;                    /* a little lower on the pink paper */
+  bottom: 9%;
+  left: 52%;
+  width: 42%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;     /* centred up and down on the paper */
+  align-items: center;
+  text-align: center;          /* and centred left to right */
 }
 
 .how-title {
-  margin: 0 0 6px;
+  margin: 0 0 0.4em;
   font-family: var(--font-title);
-  font-size: clamp(22px, 3.4vh, 30px);
+  font-size: clamp(20px, 3.1cqw, 34px);
   font-weight: normal;
-  text-align: center;
 }
 
 .how-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 0.5em;
   margin: 0;
   padding: 0;
   list-style: none;
+  font-size: clamp(12px, 1.75cqw, 19px);
 }
 
 .how-item {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 16px;
 }
-/* sizes follow the screen height a little, so short screens keep room for the rabbit */
 .how-item p {
   margin: 0;
-  font-size: clamp(13px, 1.9vh, 16px);
-  line-height: 1.38;
+  line-height: 1.32;
+}
+.how-item strong {
+  font-weight: 700;
 }
 
-.how-icon {
-  flex: none;
-  width: clamp(36px, 5.5vh, 50px);
-  height: clamp(36px, 5.5vh, 50px);
-  object-fit: contain;
+/* The only icon left: the looking-glass, big, in the free corner of the
+   pink paper (bottom left, the part under the blue paper) */
+.papers-lens {
+  position: absolute;
+  top: 60%;
+  left: 31%;
+  width: 22%;
+  height: auto;
+  transform: rotate(-14deg);
+  filter: drop-shadow(0 8px 12px rgba(13, 8, 6, 0.35));
+  pointer-events: none;
+}
+
+/* The line for designers */
+.how-item em {
+  font-style: italic;          /* the part for designers */
 }
 
 /* The real watch, stopped at zero until you fall: dimmed, like in the Fix */
 .how .watch-text {
   display: block;
-  margin-top: 2px;
-  font-family: var(--font-label);
-  font-weight: 800;
-  font-variation-settings: "SOFT" 100, "WONK" 1;
-  font-size: 16px;
-  opacity: 0.5;
+  margin-top: 1.3em;           /* an empty line before the watch */
+  font-size: 1.25em;
 }
-.how .watch-icon {
-  opacity: 0.5;
+/* the watch, running, in the title font */
+.how .watch-time,
+.how .watch-clicks {
+  font-family: var(--font-title);
+  font-weight: normal;
+  font-variation-settings: normal;
+  font-size: 1em;
+  opacity: 1;
 }
 
 
-/* ---------- The button: a paper tag, appears after the rabbit has run past three times ----------
-   The tag is an <img> inside the button, so it keeps its own shape
-   whatever its proportions; the text sits on top, in the middle.     */
+/* ---------- The yellow tag: appears after the rabbit has run past three times ----------
+   Pinned over the pink paper's bottom-right corner, as in the mockup. */
 .follow {
   position: absolute;
   z-index: 2;
-  /* % of the text box: the paper's bottom edge is at about 130%,
-     so 118% puts the tag just over it */
-  top: 118%;
-  left: 50%;
-  display: block;
-  width: 230px;
+  top: 75%;                    /* over the pink paper's bottom-right corner */
+  left: 82%;
+  width: 27%;
   margin: 0;
   padding: 0;
   border: 0;
   background: none;
   cursor: pointer;
-  filter: drop-shadow(0 10px 14px rgba(13, 8, 6, 0.45));
+  filter: drop-shadow(0 8px 12px rgba(13, 8, 6, 0.45));
   opacity: 0;
-  transform: translate(-50%, 10px) rotate(-2deg);
+  transform: translateY(10px) rotate(-3deg);
   visibility: hidden;
   transition: opacity 0.6s, transform 0.6s, visibility 0s 0.6s;
+}
+.follow.is-visible {
+  opacity: 1;
+  transform: translateY(0) rotate(-3deg);
+  visibility: visible;
+  transition: opacity 0.6s, transform 0.6s, visibility 0s;
+}
+.follow:focus-visible {
+  outline: 2px solid var(--paper);
+  outline-offset: 2px;
 }
 .follow-tag {
   display: block;
@@ -240,22 +295,12 @@ body {
   inset: 0;
   display: grid;
   place-items: center;
-  padding: 0 14%;
+  padding: 0 8% 0 12%;
   color: var(--ink);
   font-family: var(--font-title);
-  font-size: 18px;
+  font-size: clamp(12px, 1.9cqw, 18px);
   line-height: 1.05;
   text-align: center;
-}
-.follow.is-visible {
-  opacity: 1;
-  transform: translate(-50%, 0) rotate(1deg);
-  visibility: visible;
-  transition: opacity 0.6s, transform 0.6s, visibility 0s;
-}
-.follow:focus-visible {
-  outline: 2px solid var(--paper);
-  outline-offset: 2px;
 }
 
 
@@ -266,7 +311,7 @@ body {
   position: fixed;
   top: 0;
   left: 0;
-  z-index: 6;
+  z-index: 7;
   max-width: 340px;
   margin: 0;
   padding: 22px 40px;
